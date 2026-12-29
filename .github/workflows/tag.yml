@@ -1,0 +1,15 @@
+name: tag
+on:
+  push:
+    branches: ['**']
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          n="build-0.0.${GITHUB_RUN_NUMBER}"
+          git tag "$n"
+          git push origin "refs/tags/$n"
