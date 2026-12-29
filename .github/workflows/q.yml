@@ -1,0 +1,20 @@
+name: q
+on:
+  push:
+    branches: [main]
+concurrency:
+  group: ${{ github.event_name == 'push' && 'number' || format('skip-{0}', github.run_id) }}
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: sleep 45
+      - if: github.run_number == '1'
+        run: gh release create v9.9.5 --draft --prerelease --target "$GITHUB_SHA" --title v9.9.5 --notes x -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
