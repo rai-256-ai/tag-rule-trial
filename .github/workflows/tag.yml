@@ -3,13 +3,24 @@ on:
   push:
     branches: ['**']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  tag:
+  key:
     runs-on: ubuntu-latest
+    environment: number
     steps:
       - uses: actions/checkout@v5
+        with:
+          ssh-key: ${{ secrets.TAG_KEY }}
       - run: |
-          n="build-0.0.${GITHUB_RUN_NUMBER}"
+          n="build-0.1.${GITHUB_RUN_NUMBER}"
           git tag "$n"
           git push origin "refs/tags/$n"
+          git push origin ":refs/tags/$n" && echo DELETED || echo DELETE_REFUSED
+  nokey:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ -n "$K" ]; then echo KEY_VISIBLE; else echo KEY_EMPTY; fi
+        env:
+          K: ${{ secrets.TAG_KEY }}
