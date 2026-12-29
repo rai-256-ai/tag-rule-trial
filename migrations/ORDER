@@ -1,0 +1,93 @@
+# 当てる版の順（適用順の正本）。1 行 1 版、名前は migrations/ の .sql から .sql を除いたもの。
+# **新しい版は末尾に 1 行足す**（.gitattributes の merge=union で、並走する Story の追記は衝突せずに両方残る）。
+# 並べ替えない・途中に差し込まない（起動のたびに全版をこの順で当て直す。crates/server/build.rs が配列に組む）。
+# `#` で始まる行と空行は読まない。
+
+202609081618_envelope
+202609082001_immutable_collected
+202609092315_raw_text
+202609100000_immutable_origin
+202609111111_coverage_rebuild
+202609111112_immutable_heartbeat
+202609112113_source_lifecycle
+202609120940_source_columns
+202609120941_event_columns
+# **索引の作り替えより先に、この配列より前で `ON CONFLICT` が直っていること**
+# （design D2）。部分索引には述語を文に書かないと当たらず、順序が逆だと
+# その間の取り込みが全件 500 になる。
+202609120942_dedup_indexes
+202609120943_version_and_ledger
+202609120944_gates
+# 滞在の基準と吸収の台帳（ST16 / design D10）。滞在そのものは `core.event` に入る
+202609142125_stays
+# 端末からの破棄の報告（ST04 / design D7 / D16）
+202609151546_drop_reports
+# 個人属性の主張の錠と、種類の 2 表（ST19 / design D2 / D7 / D12）。
+# 主張そのものは `core.event` に入る
+202609160220_personal_attributes
+# アプリ利用の**集計**の論理ソース（ST06 / design D3）。`external_id_kind = 'none'` を
+# 明示する版なので、**`202609120940_source_columns` より後**でなければ列が無い
+202609240758_app_usage_rollup_source
+# 滞在を消した・戻した操作の追記専用台帳と、削除済み滞在の限定列ビュー（ST22）
+202609271716_deletion_ledger
+# 画面のログインの印と、読み出しの記録（ST28 / design D3 / D8 / D9）
+202609290900_access_control
+# 端末の時計のずれの測定記録の論理ソース（ST05 / design D1）
+202609291230_clock_source
+202609181600_archive_ingestion
+# 確認待ちのファイルの中身のハッシュと、確認待ちのために写しを作ったか（ST12 / final review R51 / R56）
+202610042315_archive_pending_file
+# 写しからの読み直しで格納か印付けに続けて失敗した回数（ST12 / final review 第 3 回 R82 / design D22-a）
+202610051730_archive_reread_failure
+# 場所の器と、場所の記録の錠（ST21 / design D1 / D5 / D16）。
+# 場所の記録そのものは `core.event` に入る
+202610020030_places
+# ブラウザ履歴が最後に届いた時刻を索引で引く（ST25 / design D10（仮）。final review R6）
+202610121040_event_by_user_source_ingest
+# 途切れの通知：判定の対象の印・通知までの日数・開始日を借りる先・台帳（ST14 / design D2 / D7）
+202610141130_outage_alert
+# YouTube のマイアクティビティの「その他」の行き先を、書庫を置く前から登録する（ST47 / design D8）
+202610141700_youtube_myactivity_source
+# 主観の記録の錠と、紐づけ先の種類・通知の時刻の台帳（ST17 / design D2 / D9 / D15 / D16）。
+# 主観の記録そのものは `core.event` に入る
+202610141000_subjective_log
+# ST08: c02-browser-history を訪問ごとの識別子で受ける
+202609211400_browser_history_record_id
+# 書き出しの台帳。1 回 2 行（始まりと終わり）で追記のみ（ST33 / design D10）
+202610131200_export_ledger
+# 登録簿に取り方・契機・取得の間隔の 3 列を足す（ST13 / design D1 / D2 / D3）
+202610211000_source_acquisition
+# ST09: 写真と動画の取り込み。3 つのソース・収集開始日の印・生存信号の接続・3 つの表（design D15）
+202610181200_media_capture
+# 衛星の登録簿と資格情報、読み出しの記録の欄（ST29 / design D7 / D9）
+202610241200_satellite_credentials
+# ST41: 幅のある出来事の終わりの時刻（3 列・門・期間の索引）
+202610231200_event_end_time
+# ST49: 記録ごとの部品の版（8 表の列・読み口・門と前の版の錠）
+202610251000_record_component_version
+# 本文ごと消す操作の台帳・範囲・派生の門・ビュー・書き直しの記録（ST23 / design D4 / D5 / D7 / D11）
+202610240500_record_purge
+# ST11: 健康データの権限の記録の論理ソース（design D1）
+202610251100_health_permission_source
+# ST50: 送信契約の版（記録と前の版の列・埋め戻し・読み口・門と前の版の錠）
+202610300030_contract_version
+# ST51: 更新の履歴の表と門・生存信号の版の列・版の変化のビュー（design D4・D5・D6・D10）
+202610300900_update_history
+202611152200_update_history_rolled_back
+# ST24: 記録ごとの「どの衛星にも出さない」の印の列・台帳・時間帯の表・読むビュー（design D1・D2・D11・D16・D24・D26）
+202612030900_withhold_mark
+# ST38: 種類の表・論理ソースの種類・欄の表・宣言と承認・最初の承認（design D1・D2・D4・D5・D6）
+202612031200_satellite_kinds
+202612031300_source_export_view
+# ST45: 衛星が読んだ記録の台帳（design D18（仮））
+202611201000_satellite_read_ledger
+# CH38: 衛星の台帳にエンドポイント・使った種類・役割の列を足す（design D5（仮））
+202612081000_satellite_read_ledger_endpoint
+# CH35: 生存信号の未送信の件数と最も古い積んだ時刻（design D2・D3（仮））
+202612081200_heartbeat_unsent
+202612121700_server_alert_ledger
+202612141000_rejected_item
+# 本番の様子を見る集計の view（issue #620）
+202612271200_status_views
+# 収集を種類と時刻を選んで止める（issue #612）
+202612271500_pause

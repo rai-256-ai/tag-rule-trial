@@ -1,0 +1,11 @@
+name: ci
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  required:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo ok

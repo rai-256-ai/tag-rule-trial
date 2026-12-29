@@ -1,0 +1,33 @@
+[package]
+name = "ashiato-setup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ashiato-offsite-key = { path = "../offsite-key" }
+ashiato-build-stamp = { path = "../build-stamp" }
+ashiato-update-check = { path = "../update-check" }
+rand = "0.8"
+age = "0.11"
+hkdf = "0.12"
+base64 = "0.22"
+argon2 = "0.5"
+rpassword = "7"
+sha1 = "0.10"
+sha2.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+ashiato-winsvc = { path = "../winsvc" }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Storage_FileSystem", "Win32_System_Console"] }
+
+[build-dependencies]
+ashiato-build-stamp = { path = "../build-stamp" }
+
+[dev-dependencies]
+tempfile = "3"

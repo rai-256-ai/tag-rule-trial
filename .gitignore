@@ -1,0 +1,61 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# --- 製造準備 B ---
+/target
+web/node_modules
+web/dist
+web/e2e/.auth/
+.env
+.env.*
+!.env.example
+# 鍵・証明書・認証情報の置き忘れ（tools/check-secrets.sh が中身の形でも見る）
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials*.json
+service-account*.json
+web/*.tsbuildinfo
+
+# --- Android ---
+collector-android/.gradle/
+collector-android/build/
+collector-android/app/build/
+collector-android/local.properties
+# Kotlin 2.x の daemon が作る作業ディレクトリ（ビルドの副産物）
+collector-android/.kotlin/
+
+# 生成物（scripts/story_brief.py で再生成できる）
+docs/briefs/
+
+# 確認バッチの成果物（tools/verify-prep.sh）
+dist/
+
+# 画面の e2e（playwright）
+web/test-results/
+web/playwright-report/
+web/blob-report/
+web/.playwright/
+
+# LangGraph の dev サーバの保存先（scripts/hx dev）
+.langgraph_api/
+
+# harness2（scripts/init.py が足した）
+/.harness2
+
+# Task agent の作業台帳・検証報告（グラフが読む一時成果物で、commit しない）
+/.superpowers/sdd/
+
+# 移行の前の退避（ashiato-server migrate。実データの写しなので commit しない・拠点の外へ出さない）
+backups/
+
+# 書き出しの置き場（tools/stack.sh。ST33）
+/.export/
+
+# 生成物（tools/env-init.sh が作る。subnet は DB の port から決まる）
+docker-compose.subnet.yml

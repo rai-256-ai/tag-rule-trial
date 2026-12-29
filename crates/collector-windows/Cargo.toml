@@ -1,0 +1,64 @@
+[package]
+name = "ashiato-collector-windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# 取り込み口へ送る・配布元へ版の一覧を取りに行く。TLS は rustls + OS の根（`platform-verifier`。ST57 D12）。
+# 同梱の根の一覧（`rustls-webpki-roots`）は入れない（tools/check-updater-deps.sh）—— だから ureq 既定の
+# `RootCerts::WebPki` のまま係を作ると最初の握手で panic する。係は必ず `tls::agent_builder` から作る（clippy.toml）。
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "_ring", "platform-verifier", "gzip"] }
+# 記録に載せる IANA のタイムゾーン識別子（FR-20）。chrono は名前を持たない。
+iana-time-zone = "0.1"
+# 履歴 DB の写しを Linux の単体テストでも本物の SQLite で読む（ST08 design D2）。
+# `bundled` は Windows 向けだけに閉じない。読み手の規則を全開発環境で検証するため。
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha2.workspace = true
+zip = "9"
+ashiato-build-stamp = { path = "../build-stamp" }
+ashiato-update-check = { path = "../update-check" }
+
+# 組み立ての印（ST49 / design D5）。build.rs だけで使う
+[build-dependencies]
+ashiato-build-stamp = { path = "../build-stamp" }
+
+# Windows の実機でしか動かない部分。**unsafe を書かずに安全な wrapper に委ねる**
+# （design D15）—— 作業場の lint は `unsafe_code = "forbid"` で、これは
+# ワークスペース全体の保証なので崩さない。
+[target.'cfg(windows)'.dependencies]
+# 前景ウィンドウの題名・アプリ名・実行ファイルのパス・プロセス識別子
+active-win-pos-rs = "0.9"
+# 最後の入力からの経過時間（FR-81 / design D9）
+user-idle-time = "0.7"
+# アドレスバーの読み取りと、前景が変わったことの OS からの通知（design D4 / D5）
+uiautomation = { version = "0.25", features = ["event"] }
+# OS が最後に起動した時刻（design D23）。「PC を閉じていた」と「収集だけが止まっていた」を
+# 記録から分けるため。**機能を `system` だけに絞る**（既定の全機能は windows crate の
+# 巨大な機能集合を引き、手元でコンパイルが OOM した）
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+# 窓を閉じられた・Ctrl-C で止められたときに、手元の数えを吐き出してから終わる（R13 / B-4）
+ctrlc = { version = "3", features = ["termination"] }
+# 通知の差出人（AUMID）を利用者の登録簿に書く（design D11）
+winreg = "0.56"
+# 途切れの通知（ST14 / design D11）。**機能は要る物だけ**（全機能の `windows` crate はコンパイルが OOM する）。
+# 差出人（AUMID）の登録は `winreg`（unsafe を書かない。作業場は `unsafe_code = "forbid"`）
+windows = { version = "0.62", features = ["UI_Notifications", "Data_Xml_Dom", "Foundation", "Foundation_Collections", "Win32_Security_Cryptography"] }
+
+[dev-dependencies]
+# 試験の一時フォルダ（panic しても消える）。CH03
+tempfile = "3"
+
+[target.'cfg(windows)'.dev-dependencies]
+# 実行時テストが通知の履歴を読むため
+windows = { version = "0.62", features = ["UI_Notifications", "Data_Xml_Dom", "Foundation", "Foundation_Collections"] }

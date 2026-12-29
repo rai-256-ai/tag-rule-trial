@@ -1,0 +1,53 @@
+[package]
+name = "ashiato-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ashiato-offsite-key = { path = "../offsite-key" }
+ashiato-build-stamp = { path = "../build-stamp" }
+ashiato-update-check = { path = "../update-check" }
+anyhow.workspace = true
+age = "0.11"
+hkdf = "0.12"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util"] }
+uuid.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+unicode-normalization.workspace = true
+hmac = "0.12"
+argon2 = "0.5"
+base64 = "0.22"
+rand = "0.8"
+axum = "0.8"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "json", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+utoipa = { version = "5.5.0", features = ["axum_extras", "chrono", "uuid"] }
+tower-http = { version = "0.7.1", features = ["set-header"] }
+zip = "9"
+zeroize = "1"
+futures-util = { version = "0.3", default-features = false }
+http-body-util = "0.1"
+# バックアップの置き場のドライブの空き（ST30 D26）
+sysinfo = { version = "0.37", default-features = false, features = ["disk"] }
+
+[target.'cfg(windows)'.dependencies]
+ashiato-winsvc = { package = "ashiato-winsvc", path = "../winsvc" }
+
+[build-dependencies]
+ashiato-build-stamp = { path = "../build-stamp" }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+strum = { version = "0.28", features = ["derive"] }
+tokio = { workspace = true, features = ["test-util"] }
+# 試験の一時フォルダ（panic しても消える）。CH03
+tempfile = "3.27.0"

@@ -1,0 +1,119 @@
+{
+  "out_root": "/mnt/c/dev/ashiato2-recordings",
+  "web_dir": "web",
+  "playwright_config": "tools/recording/playwright.recording.config.ts",
+  "env_hook": "tools/record-env.sh",
+  "ready_timeout_s": 1500,
+  "scenarios": [
+    {
+      "id": "ST22-erase-reload",
+      "story": "ST22",
+      "spec": "tools/recording/st22/st22-erase-reload.rec.ts",
+      "with": [
+        "e2e/day-erase.spec.ts"
+      ],
+      "requires": [
+        "web/e2e/day-erase.spec.ts",
+        "web/e2e/global-setup.ts"
+      ]
+    },
+    {
+      "id": "ST22-phone-dark",
+      "story": "ST22",
+      "spec": "tools/recording/st22/st22-phone-dark.rec.ts",
+      "requires": [
+        "web/e2e/day-erase.spec.ts",
+        "web/e2e/global-setup.ts"
+      ]
+    },
+    {
+      "id": "ST06-first-launch",
+      "story": "ST06",
+      "platform": "android",
+      "spec": "tools/recording/st06/St06RecordingTest.kt",
+      "test_class": "dev.ashiato.collector.St06RecordingTest",
+      "requires": [
+        "collector-android/app/src/main/kotlin/dev/ashiato/collector/AppUsageSourceAdapter.kt"
+      ]
+    },
+    {
+      "id": "ST06-later-grant",
+      "story": "ST06",
+      "platform": "android",
+      "spec": "tools/recording/st06/St06LaterGrantRecordingTest.kt",
+      "test_class": "dev.ashiato.collector.St06LaterGrantRecordingTest",
+      "requires": [
+        "collector-android/app/src/main/kotlin/dev/ashiato/collector/AppUsageSourceAdapter.kt"
+      ]
+    },
+    {
+      "id": "ST28-login",
+      "story": "ST28",
+      "spec": "tools/recording/st28/st28-login.rec.ts",
+      "with": [
+        "e2e/login.spec.ts"
+      ],
+      "requires": [
+        "web/e2e/login.spec.ts",
+        "web/e2e/global-setup.ts"
+      ]
+    },
+    {
+      "id": "ST12-archive",
+      "story": "ST12",
+      "spec": "tools/recording/st12/st12-archive.rec.ts",
+      "requires": [
+        "web/e2e/latest-archive.spec.ts",
+        "web/e2e/global-setup.ts",
+        "crates/server/src/archive/config.rs"
+      ]
+    },
+    {
+      "id": "ST05-clock-skew",
+      "story": "ST05",
+      "platform": "android",
+      "spec": "tools/recording/st05/St05RecordingTest.kt",
+      "test_class": "dev.ashiato.collector.St05RecordingTest",
+      "requires": [
+        "collector-android/app/src/main/kotlin/dev/ashiato/collector/ClockSkewMeasurer.kt"
+      ]
+    },
+    {
+      "id": "ST25-day-timeline",
+      "story": "ST25",
+      "spec": "tools/recording/st25/st25-day-timeline.rec.ts",
+      "requires": [
+        "web/e2e/day-timeline.spec.ts",
+        "web/e2e/global-setup.ts"
+      ]
+    },
+    {
+      "id": "ST21-places",
+      "story": "ST21",
+      "spec": "tools/recording/st21/st21-places.rec.ts",
+      "requires": [
+        "web/e2e/places.spec.ts",
+        "web/e2e/global-setup.ts",
+        "web/src/PlacesView.tsx"
+      ]
+    }
+  ],
+  "android": {
+    "env_script": "tools/android-env.sh",
+    "system_image": "system-images;android-35;google_apis;x86_64",
+    "device": "pixel_6",
+    "locale": "ja-JP",
+    "geo": "139.7671 35.6812",
+    "test_src_dir": "collector-android/app/src/androidTest/kotlin/dev/ashiato/collector",
+    "package": "dev.ashiato.collector",
+    "test_package": "dev.ashiato.collector.test",
+    "runner": "androidx.test.runner.AndroidJUnitRunner"
+  },
+  "windows": {
+    "src_dir": "crates/collector-windows/src/",
+    "ffmpeg": "C:\\dev\\tools\\ffmpeg\\bin\\ffmpeg.exe",
+    "networking": "disable",
+    "timeout_s": 600,
+    "after_hook": true
+  }
+}
