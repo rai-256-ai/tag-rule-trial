@@ -107,3 +107,5 @@ case "${1:-}" in
   --self-test) [[ $# == 1 ]] || usage; self_test ;;
   *) usage ;;
 esac
+
+# trial 2
